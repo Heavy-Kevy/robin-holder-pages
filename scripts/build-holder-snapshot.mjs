@@ -420,7 +420,7 @@ function renderHolderPage(data, quote = null) {
   .copy-status:empty{display:none}
   @media(max-width:76rem){
     .row-details:not([hidden]){display:inline-block}
-    .has-holder-tools tbody tr:not(.expanded)>td:not(.rank):not(:nth-child(4)){display:none}
+    .has-holder-tools tbody tr:not(.expanded)>td:not(.rank):not(:nth-child(4)):not(:nth-child(6)):not(:nth-child(7)){display:none}
     .has-holder-tools tbody tr>.wallet-label{display:none}
     .has-holder-tools tbody tr.expanded>.wallet-label{display:block}
     .has-holder-tools tbody tr>.holder-address{order:1}
