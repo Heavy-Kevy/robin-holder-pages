@@ -299,8 +299,8 @@ function renderHolderPage(data, quote = null) {
       <td class="wallet-label" role="cell"><span class="mobile-label" aria-hidden="true">Wallet label</span>${label ? `<a href="${label.source}">${label.name}</a>` : "—"}</td>
       <td class="balance" role="cell"><span class="mobile-label" aria-hidden="true">Balance (ROBIN)</span>${formatRoundedUnits(units, 18, 2)}</td>
       <td class="balance" role="cell"><span class="mobile-label" aria-hidden="true">% of total supply</span>${share}</td>
-      <td class="balance" role="cell"><span class="mobile-label" aria-hidden="true">First held (UTC)</span>${firstHeldAt ? `<a href="${firstHeldTransaction}" title="First recorded positive ROBIN receipt">${firstHeldAt.slice(0, 10)}</a>` : "Unavailable"}</td>
-      <td class="balance" role="cell"><span class="mobile-label" aria-hidden="true">24h change (ROBIN)</span>${signedChange(change24h)}</td>
+      <td class="balance holder-history" role="cell"><span class="mobile-label" aria-hidden="true">First held (UTC)</span>${firstHeldAt ? `<a href="${firstHeldTransaction}" title="First recorded positive ROBIN receipt">${firstHeldAt.slice(0, 10)}</a>` : "Unavailable"}</td>
+      <td class="balance holder-history" role="cell"><span class="mobile-label" aria-hidden="true">24h change (ROBIN)</span>${signedChange(change24h)}</td>
       <td class="balance value" role="cell"${!quote && !isBurn ? ` data-robin-units="${units}"` : ""}><span class="mobile-label" aria-hidden="true">Est. value (USDG)</span><span class="value-amount">${usdGValue}</span></td>
     </tr>`;
   }).join("");
@@ -420,7 +420,7 @@ function renderHolderPage(data, quote = null) {
   .copy-status:empty{display:none}
   @media(max-width:76rem){
     .row-details:not([hidden]){display:inline-block}
-    .has-holder-tools tbody tr:not(.expanded)>td:not(.rank):not(:nth-child(4)){display:none}
+    .has-holder-tools tbody tr:not(.expanded)>td:not(.rank):not(:nth-child(4)):not(.holder-history){display:none}
     .has-holder-tools tbody tr>.wallet-label{display:none}
     .has-holder-tools tbody tr.expanded>.wallet-label{display:block}
     .has-holder-tools tbody tr>.holder-address{order:1}
