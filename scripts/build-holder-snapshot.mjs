@@ -339,7 +339,7 @@ function renderHolderPage(data, quote = null) {
       </table>
     </div>`;
   return `<!doctype html>
-<html lang="en">
+<html lang="en" class="sherwood-theme">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -450,6 +450,84 @@ function renderHolderPage(data, quote = null) {
   .snapshot-age.stale .relative-age{color:#f4cca0}
   .status summary{color:#d8af5c}
   @media(max-width:76rem){.has-holder-tools tbody tr{border-top:2px solid #d8af5c}}
+/* Shared Sherwood Forest screen theme. Layouts and print editions stay local. */
+@font-face{font-family:SherwoodDisplay;src:url('https://ribbitpaper.com/trade/nunito-black-italic.woff2') format('woff2');font-weight:900;font-style:italic;font-display:swap}
+@media screen {
+ html.sherwood-theme{
+  color-scheme:dark;
+  --sherwood-night:#080b09;--sherwood-panel:#101b14;--sherwood-raised:#1a2c20;
+  --sherwood-ink:#f3f2ea;--sherwood-muted:#c2ccc6;--sherwood-gold:#d2b16c;
+  --sherwood-emerald:#a1e7bf;--sherwood-line:#495c50;
+  --ribbit-night:var(--sherwood-night);--ribbit-surface:var(--sherwood-panel);
+  --ribbit-raised:var(--sherwood-raised);--ribbit-hover:#263e2c;
+  --ribbit-forest:#123526;--ribbit-cream:var(--sherwood-ink);--ribbit-paper:var(--sherwood-night);
+  --ribbit-lime:var(--sherwood-emerald);--ribbit-muted:var(--sherwood-muted);
+  --ribbit-link:var(--sherwood-emerald);--ribbit-line:var(--sherwood-line);--ribbit-dark-line:var(--sherwood-line);
+  --ribbit-cover:linear-gradient(125deg,#1b3022,#0d1710 76%);
+  --ribbit-display:SherwoodDisplay,ui-rounded,system-ui,sans-serif;
+  --bg:var(--sherwood-night);--base:var(--sherwood-night);--navy:var(--sherwood-night);--pond:var(--sherwood-night);
+  --panel:var(--sherwood-panel);--surface:var(--sherwood-panel);--raised:var(--sherwood-raised);
+  --ink:var(--sherwood-ink);--text:var(--sherwood-ink);--cream:var(--sherwood-ink);
+  --soft:var(--sherwood-muted);--muted:var(--sherwood-muted);--line:var(--sherwood-line);--edge:var(--sherwood-line);--border:var(--sherwood-line);
+  --paper:var(--sherwood-night);--gold:var(--sherwood-gold);--emerald:var(--sherwood-emerald);--lime:var(--sherwood-emerald);
+  --metallic-gold:linear-gradient(114deg,#b59049,#d2b16c 32%,#b5924e 54%,#dcc183 76%,#b28e48);
+  --metallic-green:linear-gradient(115deg,#a1e7bf,#6abb94 44%,#b1efd2 79%,#80c6a3);
+  --display:var(--ribbit-display);background:var(--sherwood-night);color:var(--sherwood-ink);
+ }
+ html.sherwood-theme body{background:radial-gradient(ellipse at 88% 0,#173326 0,transparent 36%),linear-gradient(115deg,#080b09,#0b130e 60%,#080b09);color:var(--sherwood-ink);min-height:100vh}
+ html.sherwood-theme :is(h1,h2,h3,.brand,.paper-brand){font-family:var(--ribbit-display);font-style:italic;font-weight:900}
+ html.sherwood-theme h1{color:var(--sherwood-ink)}
+ html.sherwood-theme :is(h2,h3){color:var(--sherwood-gold)}
+ html.sherwood-theme a{color:var(--sherwood-emerald)}
+ html.sherwood-theme a:hover{color:var(--sherwood-ink)}
+ html.sherwood-theme :is(.brand,.paper-brand){color:var(--sherwood-ink)}
+ html.sherwood-theme :is(header,.masthead,.site-header){background:linear-gradient(105deg,#0b160f,#14271a);border-color:var(--sherwood-line)}
+ html.sherwood-theme body>header{border-block-start:2px solid #8b7139}
+ html.sherwood-theme :is(.eyebrow,.chapter,.chain,.start-label){color:var(--sherwood-gold);font-size:max(.875rem,1em)}
+ html.sherwood-theme :is(.home-hero,.edition-title,.scout-hero){background:var(--ribbit-cover);border-color:var(--sherwood-line);border-block-start:2px solid #8b7139}
+ html.sherwood-theme :is(.home-hero,.edition-title,.scout-hero) h1::after{background:var(--sherwood-gold)}
+ html.sherwood-theme :is(.panel,.section,.cards>a,.token-overview,.token-resources,.draft-notice,.snapshot-note,.translation-notice,.evidence-legend,.lily-player,.lily-videos,.character-standard,.tweet-feature,.music-track,.closing,.wallet-summary,.holder-search,.wallet-buy-guide){background:linear-gradient(135deg,#17271c,#101b14);border-color:var(--sherwood-line);color:var(--sherwood-ink)}
+ html.sherwood-theme :is(.panel,.section,.cards>a,.token-overview,.music-track){border-block-start:2px solid #8b7139}
+ html.sherwood-theme .cards .start-card{border-inline-start-color:var(--sherwood-gold)}
+ html.sherwood-theme .cards h2{color:var(--sherwood-gold)}
+ html.sherwood-theme :is(.market-prices,.note,.wolves-snapshot,.integration,pre,.character-slide-text){background:var(--sherwood-panel);color:var(--sherwood-ink);border-color:var(--sherwood-line)}
+ html.sherwood-theme :is(.ticker-lore){background:radial-gradient(ellipse at center,#1f3b27,#101b14 76%);border-color:var(--sherwood-gold)}
+ html.sherwood-theme .ticker-lore h2{color:var(--sherwood-emerald)}
+ html.sherwood-theme :is(.button,.live-link,.pdf-download,.draft-button,.character-download,.contract-actions button,.app-install button,.app-update button){background:var(--metallic-green);color:#08130e;border-color:#80c6a3}
+ html.sherwood-theme :is(.button,.live-link,.pdf-download,.draft-button,.character-download):hover{background:#d1f4e0;color:#08130e}
+ html.sherwood-theme :is(input,select,textarea){background:#0a130d;color:var(--sherwood-ink);border-color:#698373}
+ html.sherwood-theme :is(.language-nav,.share-panel,.buy-panel){background:#101b14;color:var(--sherwood-ink);border-color:var(--sherwood-line)}
+ html.sherwood-theme :is(.language-nav a,.share-options a,.buy-options>a,.buy-wallet>summary){color:var(--sherwood-emerald)}
+ html.sherwood-theme .language-nav a[aria-current]{background:var(--sherwood-raised);color:var(--sherwood-gold)}
+ html.sherwood-theme :is(.share-title,.buy-title){font:italic 900 1.6rem/1.2 var(--ribbit-display)}
+ html.sherwood-theme :is(.share-menu>summary,.buy-menu>summary){border-color:var(--sherwood-gold)}
+ html.sherwood-theme :is(.buy-menu>summary,.share-menu[open]>summary,.buy-contract button,.share-actions button:first-child){background:var(--metallic-green);color:#08130e}
+ html.sherwood-theme .share-menu>summary{color:var(--sherwood-emerald)}
+ html.sherwood-theme :is(.status.tentative,.status.review){background:#49361f;color:#f4cca0}
+ html.sherwood-theme :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--sherwood-gold);outline-offset:4px}
+ html.sherwood-theme :is(header nav,.top nav){row-gap:8px}
+ html.sherwood-theme :is(header nav>a,.top nav>a){min-height:44px;align-content:center}
+ html.sherwood-theme :is(.scout-hero img,.home-hero img,.cover){border-color:#84703f}
+ html.sherwood-theme .ribbit-app-nav{background:#0b160f;border-color:var(--sherwood-line)}
+ html.sherwood-theme .ribbit-app-nav a[aria-current]{color:var(--sherwood-gold);box-shadow:inset 0 2px var(--sherwood-gold)}
+ /* Provider logos and UniSwamp wordmarks retain their recognizable colors. */
+ html.sherwood-theme .robin-market-actions .wallet-trade-action a{background:var(--trade-bg);color:var(--trade-text)}
+ html.sherwood-theme .pond-scene .pond-icon-link{color:#173f2b}
+ @media(forced-colors:active){html.sherwood-theme :is(.button,h1 em,.reward strong){background:none;color:CanvasText}}
+}
+@media screen {
+ html.sherwood-theme h1 span:not(.tag){color:var(--sherwood-emerald)}
+ html.sherwood-theme .lore-lead,html.sherwood-theme .family-lore .lore-lead{color:var(--sherwood-ink)!important}
+ html.sherwood-theme .hero h1{overflow-wrap:normal}
+}
+@media screen {
+ html.sherwood-theme :is(.eyebrow,.chapter,.chain){font-size:.875rem}
+ @media(max-width:680px){
+  html.sherwood-theme :is(.nav nav,.top nav){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:6px 16px}
+  html.sherwood-theme :is(.nav nav,.top nav)>a{font-size:.875rem;line-height:1.45;min-width:0;padding-block:5px;overflow-wrap:anywhere}
+ }
+}
+
 </style>
 </head>
 <body>
